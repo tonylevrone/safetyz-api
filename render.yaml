@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: safetyz-api
+    runtime: node
+    plan: free                       # free tier (sleep apos 15min inativo, sem disco persistente)
+    region: oregon
+    buildCommand: npm install
+    startCommand: node src/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 30d
+      - key: DB_PATH
+        value: ./data/safetyz.json
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: JWT_SECRET
+        generateValue: true
+# Nota: free tier do Render NAO tem disco persistente. Dados resetam a cada redeploy.
+# Para producao real, fazer upgrade para Starter ($7/mes) + adicionar disk.
